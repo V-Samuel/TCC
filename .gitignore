@@ -1,0 +1,23 @@
+# Ambiente virtual
+.venv/
+venv/
+
+# Variáveis de ambiente e segredos (chaves AWS)
+.env
+
+# Cache do Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# IDEs e editores locais
+.vscode/
+.idea/
+
+# Logs e arquivos de sistema
+*.log
+.DS_Store
+Thumbs.db
+
+

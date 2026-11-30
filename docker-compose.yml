@@ -1,0 +1,19 @@
+services:
+  hapi-fhir:
+    image: hapiproject/hapi:latest
+    container_name: hapi-fhir
+    user: "0:0"
+    ports:
+      - "8080:8080"
+    environment:
+      # URL JDBC corrigida e compatível com H2 2.x
+      - spring.datasource.url=jdbc:h2:file:/data/hapi/hapi_fhir_db;AUTO_SERVER=TRUE
+      - hapi.fhir.reuse_cached_search_results_millis=-1
+      - JAVA_TOOL_OPTIONS=-Xms512m -Xmx2g
+    volumes:
+      - hapi-data:/data/hapi
+    restart: unless-stopped
+
+volumes:
+  hapi-data:
+    name: hapi-fhir-storage
